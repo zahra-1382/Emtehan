@@ -1,0 +1,42 @@
+class Employee:
+    def __init__(self, name, employee_id, salary):
+        self.name = name
+        self.employee_id = employee_id
+        self.salary = salary
+        self.overtime_hours = []
+
+    def add_overtime(self, hours):
+        if hours > 0:
+            self.overtime_hours.append(hours)
+        else:
+            print("Meghdare vared shode namotabar ast.")
+
+    def calculate_total_pay(self):
+        if len(self.overtime_hours) == 0:
+            return self.salary
+        else:
+            total_overtime = sum(self.overtime_hours)
+            return self.salary + (total_overtime * 50000)
+
+    def __str__(self):
+        return f"Nam: {self.name}, Code Personeli: {self.employee_id}, Hoghoogh Nahai: {self.calculate_total_pay()}"
+
+    def __gt__(self, other):
+        return self.calculate_total_pay() > other.calculate_total_pay()
+
+
+# Test barname (Bakhsh vav)
+e1 = Employee("Ali Rezaei", "101", 10000000)
+e1.add_overtime(10)
+e1.add_overtime(5)
+
+e2 = Employee("Sara Ahmadi", "102", 12000000)
+e2.add_overtime(4)
+
+print(e1)
+print(e2)
+
+if e1 > e2:
+    print("Hoghooghe karmande aval bishtar ast.")
+else:
+    print("Hoghooghe karmande dovom bishtar ast ya barabarand.")
